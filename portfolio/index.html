@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f1e7">
+  <meta name="description" content="ai学习库作品集。看普通人怎么用好 AI，做网页、小工具和 PPT。">
+  <title>作品集 · ai学习库</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f6f1e7;
+      --card: #fffcf5;
+      --ink: #251e1a;
+      --secondary: #5f554d;
+      --rule: #d9cbbb;
+      --red: #a82c24;
+      --red-active: #8b231c;
+      --serif: "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.6;
+    }
+
+    .page {
+      width: min(100% - 2rem, 72rem);
+      margin-inline: auto;
+    }
+
+    h1, h2, h3, p {
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--red);
+      outline-offset: 4px;
+    }
+
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.75rem;
+      padding-block: 0.75rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .brand {
+      font: 800 1.4rem/1.2 var(--serif);
+      white-space: nowrap;
+    }
+
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: clamp(0.125rem, 1.4vw, 0.875rem);
+      font-size: 0.9375rem;
+      font-weight: 650;
+    }
+
+    .site-nav a {
+      display: grid;
+      place-items: center;
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+      padding-inline: 0.375rem;
+    }
+
+    .site-nav .profile-link {
+      padding-inline: 0.875rem;
+      border-radius: 999px;
+      background: var(--red);
+      color: var(--card);
+    }
+
+    .intro {
+      padding-block: clamp(2.25rem, 6vw, 5.25rem) clamp(2rem, 4.5vw, 4rem);
+    }
+
+    h1, h2 {
+      font-family: var(--serif);
+      font-weight: 800;
+    }
+
+    h1 {
+      font-size: clamp(1.875rem, 6.6vw, 4.5rem);
+      line-height: 1.23;
+      letter-spacing: -0.035em;
+      text-wrap: balance;
+    }
+
+    h1 span {
+      display: block;
+      color: var(--red);
+    }
+
+    section[id] {
+      scroll-margin-top: 1rem;
+    }
+
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+      margin-bottom: 0.875rem;
+      font-size: 1.5rem;
+    }
+
+    h2::after {
+      content: "";
+      flex: 1;
+      border-top: 1px solid var(--rule);
+    }
+
+    .work-grid {
+      display: grid;
+      gap: clamp(0.875rem, 2vw, 1.375rem);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .work-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      border: 1px solid var(--rule);
+      border-radius: 1rem;
+      background: var(--card);
+      transition: border-color 160ms ease;
+    }
+
+    .work-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3 / 4;
+      object-fit: contain;
+      border-radius: calc(1rem - 1px) calc(1rem - 1px) 0 0;
+    }
+
+    .work-copy {
+      flex: 1;
+      padding: 0.875rem 1rem 1rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    .work-copy h3 {
+      font-size: 1.125rem;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+
+    .work-copy p, .about p {
+      color: var(--secondary);
+    }
+
+    .work-copy p {
+      margin-top: 0.375rem;
+    }
+
+    .about {
+      margin-block: clamp(2rem, 5vw, 4.25rem);
+    }
+
+    @media (min-width: 30rem) {
+      .page {
+        width: min(100% - 3rem, 72rem);
+      }
+
+      .work-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 60rem) {
+      .work-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    @media (hover: hover) {
+      .site-nav a:hover, .work-card:hover h3 {
+        color: var(--red);
+      }
+
+      .site-nav .profile-link:hover {
+        background: var(--red-active);
+        color: var(--card);
+      }
+
+      .work-card:hover {
+        border-color: var(--red);
+      }
+    }
+
+    .work-card:active {
+      border-color: var(--red);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .work-card {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <p class="brand">ai学习库</p>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#works">作品</a>
+        <a href="#about">关于</a>
+        <a class="profile-link" href="https://www.xiaohongshu.com/user/profile/653abfab000000000d004157">小红书</a>
+      </nav>
+    </header>
+
+    <main>
+      <header class="intro">
+        <h1>普通人怎么用好 AI：<span>做网页、小工具、PPT</span></h1>
+      </header>
+
+      <section id="works" aria-labelledby="works-title">
+        <h2 id="works-title">作品</h2>
+        <ul class="work-grid" role="list">
+          <li>
+            <a class="work-card" href="https://www.xiaohongshu.com/user/profile/653abfab000000000d004157">
+              <img src="cover-site1.jpg" width="1080" height="1440" alt="">
+              <div class="work-copy">
+                <h3>让AI做个人网站，先选这5种</h3>
+                <p>从五种常见的个人网站里，选一个适合自己用途的做起。</p>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="work-card" href="https://www.xiaohongshu.com/user/profile/653abfab000000000d004157">
+              <img src="cover-web14.jpg" width="1080" height="1440" alt="" loading="lazy">
+              <div class="work-copy">
+                <h3>AI做的网页看着怪？多半是这3样没说</h3>
+                <p>用三个具体要求补全提示词，让页面更接近你想要的样子。</p>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="work-card" href="https://www.xiaohongshu.com/user/profile/653abfab000000000d004157">
+              <img src="cover-fix-mobile.jpg" width="1080" height="1440" alt="" loading="lazy">
+              <div class="work-copy">
+                <h3>网页在手机上打开是乱的？9种情况一句话修</h3>
+                <p>对照九种手机端排版问题，找到能直接发给 AI 的修复指令。</p>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="work-card" href="https://www.xiaohongshu.com/user/profile/653abfab000000000d004157">
+              <img src="cover-tools.jpg" width="1080" height="1440" alt="" loading="lazy">
+              <div class="work-copy">
+                <h3>让AI做小工具，先学会这10个功能名</h3>
+                <p>用十个常见功能名，把你想让小工具做的事说清楚。</p>
+              </div>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="about" id="about" aria-labelledby="about-title">
+        <h2 id="about-title">关于</h2>
+        <p>ai学习库分享普通人做网页、小工具和 PPT 的 AI 用法。每篇笔记都附可直接复制的提示词。</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f1e7">
+  <meta name="description" content="专注 25 分钟，休息 5 分钟。ai学习库做的番茄钟。">
+  <title>番茄钟 · ai学习库</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f6f1e7;
+      --card: #fffcf5;
+      --ink: #251e1a;
+      --secondary: #5f554d;
+      --rule: #d9cbbb;
+      --track: #e8ddd0;
+      --red: #a82c24;
+      --red-active: #8b231c;
+      --serif: "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.6;
+    }
+
+    .page {
+      width: min(100% - 2rem, 66rem);
+      margin-inline: auto;
+    }
+
+    h1, h2, p {
+      margin: 0;
+    }
+
+    .hero {
+      display: grid;
+      gap: 1.75rem;
+      padding-block: clamp(2.25rem, 7vw, 5.5rem) clamp(1.5rem, 4vw, 3rem);
+    }
+
+    h1 {
+      font: 800 clamp(2.5rem, 7.2vw, 5.25rem)/1.13 var(--serif);
+      letter-spacing: -0.045em;
+      word-break: keep-all;
+    }
+
+    .intro p {
+      margin-block: 0.9rem 1.5rem;
+      color: var(--secondary);
+      font-size: clamp(1rem, 2vw, 1.125rem);
+      text-wrap: balance;
+    }
+
+    button {
+      min-width: 5rem;
+      min-height: 2.875rem;
+      padding: 0.625rem 1.25rem;
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--ink);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .primary {
+      border-color: var(--red);
+      background: var(--red);
+      color: var(--card);
+    }
+
+    #start-focus {
+      min-height: 3.25rem;
+      padding-inline: 1.6rem;
+    }
+
+    :is(button, a):focus-visible {
+      outline: 3px solid var(--red);
+      outline-offset: 4px;
+    }
+
+    .primary:active {
+      border-color: var(--red-active);
+      background: var(--red-active);
+    }
+
+    .timer-card {
+      display: grid;
+      justify-items: center;
+      gap: 1rem;
+      padding: clamp(1.15rem, 4vw, 2rem);
+      border: 1px solid var(--rule);
+      border-radius: 1.5rem;
+      background: var(--card);
+      text-align: center;
+      scroll-margin-block: 1rem;
+    }
+
+    .dial {
+      --progress: 0%;
+      display: grid;
+      width: min(100%, 15rem);
+      aspect-ratio: 1;
+      padding: 0.5rem;
+      border-radius: 50%;
+      background: conic-gradient(var(--red) 0 var(--progress), var(--track) var(--progress) 100%);
+    }
+
+    .dial-inner {
+      display: grid;
+      align-content: center;
+      border-radius: 50%;
+      background: var(--card);
+    }
+
+    .phase {
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    .time {
+      font-size: clamp(2.75rem, 9vw, 4rem);
+      font-weight: 650;
+      line-height: 1.15;
+      letter-spacing: -0.06em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
+    }
+
+    .today {
+      color: var(--secondary);
+    }
+
+    .today strong {
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .features {
+      display: grid;
+      gap: 0.75rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .features li {
+      padding: 1rem 1.125rem;
+      border: 1px solid var(--rule);
+      border-radius: 1rem;
+      background: var(--card);
+    }
+
+    .features h2 {
+      margin-bottom: 0.25rem;
+      font: 800 1.25rem/1.4 var(--serif);
+    }
+
+    .features p, footer {
+      color: var(--secondary);
+    }
+
+    footer {
+      margin-top: 1.5rem;
+      padding-block: 0.5rem 1.25rem;
+      border-top: 1px solid var(--rule);
+      text-align: center;
+    }
+
+    footer a {
+      display: inline-flex;
+      min-height: 2.75rem;
+      align-items: center;
+      color: var(--red);
+      text-decoration-color: var(--rule);
+      text-underline-offset: 0.2em;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    @media (min-width: 43rem) {
+      .page {
+        width: min(100% - 3rem, 66rem);
+      }
+
+      .hero {
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+        align-items: center;
+        gap: clamp(2rem, 4vw, 4rem);
+      }
+
+      h1 {
+        font-size: clamp(2.5rem, 6vw, 4.75rem);
+      }
+
+      .intro p {
+        text-wrap: pretty;
+      }
+
+      .features {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .features li {
+        padding: 1.125rem 1.25rem;
+      }
+    }
+
+    @media (hover: hover) {
+      button:hover {
+        border-color: var(--red);
+      }
+
+      .primary:hover {
+        border-color: var(--red-active);
+        background: var(--red-active);
+      }
+
+      footer a:hover {
+        text-decoration-color: var(--red);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <main>
+      <div class="hero">
+        <header class="intro">
+          <h1>一次只做<wbr>一件事</h1>
+          <p>专注 25 分钟，休息 5 分钟，到点提醒你起来走一走</p>
+          <button class="primary" id="start-focus" type="button" aria-controls="timer">开始专注</button>
+        </header>
+
+        <section class="timer-card" id="timer" aria-label="番茄钟">
+          <div class="dial">
+            <div class="dial-inner">
+              <p class="phase" id="phase">专注</p>
+              <p class="time" id="time" role="timer">25:00</p>
+            </div>
+          </div>
+          <div class="controls">
+            <button class="primary" id="toggle" type="button">开始</button>
+            <button id="reset" type="button">重置</button>
+          </div>
+          <p class="today">今天完成了 <strong id="count">0</strong> 个番茄</p>
+          <p class="visually-hidden" id="status" role="status"></p>
+        </section>
+      </div>
+
+      <ul class="features" role="list" aria-label="番茄钟功能">
+        <li>
+          <h2>自动切换</h2>
+          <p>专注 25 分钟后休息 5 分钟，休息结束自动开始下一轮。</p>
+        </li>
+        <li>
+          <h2>到点提醒</h2>
+          <p>每轮结束时播放提示音，切到其他标签页也能从页面标题看到提醒。</p>
+        </li>
+        <li>
+          <h2>记住今日进度</h2>
+          <p>每完成一轮专注就记下一个番茄，刷新页面也能看到今天的数量。</p>
+        </li>
+      </ul>
+    </main>
+
+    <footer>
+      <a href="https://www.xiaohongshu.com/user/profile/653abfab000000000d004157">ai学习库 做的</a>
+    </footer>
+  </div>
+
+  <script>
+    const phases = {
+      focus: { name: '专注', duration: 25 * 60_000 },
+      break: { name: '休息', duration: 5 * 60_000 }
+    };
+    const pageTitle = document.title;
+    const storagePrefix = 'ailib-pomodoro:';
+    const counts = new Map();
+
+    const timer = document.querySelector('#timer');
+    const dial = document.querySelector('.dial');
+    const phaseText = document.querySelector('#phase');
+    const timeText = document.querySelector('#time');
+    const countText = document.querySelector('#count');
+    const status = document.querySelector('#status');
+    const toggle = document.querySelector('#toggle');
+
+    let phase = 'focus';
+    let remaining = phases.focus.duration;
+    let deadline = null;
+    let clock = null;
+    let titleNotice = '';
+    let idle = true;
+    let audioContext;
+
+    function dayKey(date = new Date()) {
+      return storagePrefix + [date.getFullYear(), date.getMonth() + 1, date.getDate()].join('-');
+    }
+
+    function readCount(key) {
+      if (!counts.has(key)) {
+        let saved = 0;
+        try {
+          saved = Number(localStorage.getItem(key));
+        } catch {
+          // Keep counting in this page when local storage is unavailable.
+        }
+        counts.set(key, Number.isSafeInteger(saved) && saved > 0 ? saved : 0);
+      }
+      return counts.get(key);
+    }
+
+    function showCount() {
+      updateText(countText, String(readCount(dayKey())));
+    }
+
+    function recordFocus(endedAt) {
+      const key = dayKey(new Date(endedAt));
+      const count = readCount(key) + 1;
+      counts.set(key, count);
+      try {
+        localStorage.setItem(key, String(count));
+      } catch {
+        // The in-memory count remains available for this visit.
+      }
+    }
+
+    function prepareSound() {
+      try {
+        audioContext ??= new AudioContext();
+        if (audioContext.state === 'suspended') {
+          audioContext.resume().catch(() => {});
+        }
+      } catch {
+        // The page title and live status still announce the phase change.
+      }
+    }
+
+    function playReminder() {
+      if (audioContext?.state !== 'running') return;
+
+      const start = audioContext.currentTime;
+      [660, 880].forEach((frequency, index) => {
+        const at = start + index * 0.19;
+        const tone = audioContext.createOscillator();
+        const volume = audioContext.createGain();
+        tone.frequency.value = frequency;
+        volume.gain.setValueAtTime(0, at);
+        volume.gain.linearRampToValueAtTime(0.16, at + 0.025);
+        volume.gain.exponentialRampToValueAtTime(0.001, at + 0.16);
+        tone.connect(volume);
+        volume.connect(audioContext.destination);
+        tone.start(at);
+        tone.stop(at + 0.18);
+      });
+    }
+
+    function updateText(element, text) {
+      if (element.textContent !== text) element.textContent = text;
+    }
+
+    function render() {
+      const current = phases[phase];
+      const seconds = Math.ceil(remaining / 1000);
+      const minutes = String(Math.floor(seconds / 60)).padStart(2, '0');
+      const time = minutes + ':' + String(seconds % 60).padStart(2, '0');
+      const running = deadline !== null;
+
+      updateText(phaseText, current.name);
+      updateText(timeText, time);
+      updateText(toggle, running ? '暂停' : '开始');
+      dial.style.setProperty('--progress', (1 - remaining / current.duration) * 100 + '%');
+
+      const state = running ? current.name : '已暂停';
+      const title = idle ? pageTitle : (titleNotice || state) + ' ' + time + ' · ai学习库';
+      if (document.title !== title) document.title = title;
+      showCount();
+    }
+
+    function syncTimer() {
+      const now = Date.now();
+      if (deadline !== null) {
+        if (now >= deadline) {
+          if (phase === 'focus') {
+            recordFocus(deadline);
+            phase = 'break';
+            titleNotice = '专注完成，休息';
+            status.textContent = '专注完成，休息五分钟。起来走一走。';
+          } else {
+            phase = 'focus';
+            titleNotice = '休息结束，专注';
+            status.textContent = '休息结束，开始下一轮专注。';
+          }
+          remaining = phases[phase].duration;
+          deadline = now + remaining;
+          playReminder();
+        } else {
+          remaining = deadline - now;
+        }
+      }
+      render();
+    }
+
+    function startTimer() {
+      prepareSound();
+      deadline = Date.now() + remaining;
+      idle = false;
+      titleNotice = '';
+      status.textContent = phases[phase].name + '计时已开始。';
+      clock = window.setInterval(syncTimer, 200);
+      render();
+    }
+
+    function stopClock() {
+      window.clearInterval(clock);
+      clock = null;
+      deadline = null;
+    }
+
+    function resetTimer() {
+      stopClock();
+      phase = 'focus';
+      remaining = phases.focus.duration;
+      idle = true;
+      titleNotice = '';
+      status.textContent = '计时已重置为二十五分钟。';
+      render();
+    }
+
+    toggle.addEventListener('click', () => {
+      if (deadline === null) {
+        startTimer();
+      } else {
+        syncTimer();
+        stopClock();
+        titleNotice = '';
+        status.textContent = '计时已暂停。';
+        render();
+      }
+    });
+
+    document.querySelector('#reset').addEventListener('click', resetTimer);
+    document.querySelector('#start-focus').addEventListener('click', () => {
+      syncTimer();
+      if (phase === 'break') resetTimer();
+      if (deadline === null) startTimer();
+      timer.scrollIntoView({ block: 'nearest' });
+      toggle.focus({ preventScroll: true });
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) syncTimer();
+    });
+
+    window.addEventListener('storage', event => {
+      if (event.key === null) {
+        counts.clear();
+      } else if (event.key.startsWith(storagePrefix)) {
+        counts.delete(event.key);
+      }
+      showCount();
+    });
+
+    // Refresh the date even when the timer is idle.
+    window.setInterval(showCount, 1000);
+    render();
+  </script>
+</body>
+</html>

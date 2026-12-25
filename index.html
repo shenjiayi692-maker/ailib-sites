@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f1e7">
+  <meta name="description" content="ai学习库的链接主页、作品集和番茄钟。">
+  <title>ai学习库 · 网站入口</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f6f1e7;
+      --card: #fffcf5;
+      --ink: #251e1a;
+      --secondary: #5f554d;
+      --rule: #d9cbbb;
+      --red: #a82c24;
+      --serif: "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.6;
+    }
+
+    main {
+      width: min(100% - 2.5rem, 36rem);
+      margin-inline: auto;
+      padding-block: clamp(2.5rem, 9vw, 6rem) 2rem;
+    }
+
+    h1, p {
+      margin: 0;
+    }
+
+    h1 {
+      font: 800 clamp(2.65rem, 9vw, 4rem)/1.1 var(--serif);
+      letter-spacing: -0.035em;
+    }
+
+    header p {
+      margin-top: 0.75rem;
+      color: var(--secondary);
+      text-wrap: balance;
+    }
+
+    nav {
+      margin-top: 1.75rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    ul {
+      display: grid;
+      gap: 0.65rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    a {
+      display: grid;
+      gap: 0.125rem;
+      min-height: 4.5rem;
+      padding: 0.8rem 1rem;
+      border: 1px solid var(--rule);
+      border-radius: 1rem;
+      background: var(--card);
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    a strong {
+      color: var(--red);
+      font-size: 1.125rem;
+    }
+
+    a span {
+      color: var(--secondary);
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--red);
+      outline-offset: 4px;
+    }
+
+    a:active {
+      border-color: var(--red);
+    }
+
+    @media (hover: hover) {
+      a:hover {
+        border-color: var(--red);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>ai学习库</h1>
+      <p>普通人怎么用好 AI：做网页、小工具、PPT。</p>
+    </header>
+    <nav aria-label="网站入口">
+      <ul role="list">
+        <li><a href="./links/"><strong>链接主页</strong><span>找到小红书主页，按系列浏览笔记。</span></a></li>
+        <li><a href="./portfolio/"><strong>作品集</strong><span>看看我写过的网页、小工具和排障笔记。</span></a></li>
+        <li><a href="./pomodoro/"><strong>番茄钟</strong><span>专注 25 分钟，休息 5 分钟。</span></a></li>
+      </ul>
+    </nav>
+  </main>
+</body>
+</html>
