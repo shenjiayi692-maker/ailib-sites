@@ -131,6 +131,7 @@
     }
 
     .series-link {
+      position: relative;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -141,7 +142,19 @@
       border-radius: 1rem;
       background: var(--card);
       overflow-wrap: anywhere;
-      transition: border-color 160ms ease;
+      transition: border-color 160ms ease, transform 160ms ease;
+    }
+
+    .series-link::after {
+      content: "→";
+      content: "→" / "";
+      position: absolute;
+      inset-block-start: 0.8rem;
+      inset-inline-end: 1rem;
+      color: var(--red);
+      font-size: 1rem;
+      line-height: 1.4;
+      pointer-events: none;
     }
 
     .series-link h3 {
@@ -176,14 +189,19 @@
         background: var(--red-active);
       }
 
-      .series-link:hover {
+      .series-list li:hover > .series-link {
         border-color: var(--red);
+        transform: translateY(-2px);
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
       .profile-link, .series-link {
         transition: none;
+      }
+
+      .series-list li:hover > .series-link {
+        transform: none;
       }
     }
   </style>
