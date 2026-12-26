@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f1e7">
-  <meta name="description" content="专注 25 分钟，休息 5 分钟。ai学习库做的番茄钟。">
+  <meta name="description" content="专注 15、25 或 45 分钟，休息 5 分钟。ai学习库做的番茄钟。">
   <title>番茄钟 · ai学习库</title>
   <style>
     :root {
@@ -99,6 +99,50 @@
       background: var(--card);
       text-align: center;
       scroll-margin-block: 1rem;
+    }
+
+    .durations {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.35rem;
+      width: min(100%, 19rem);
+      min-inline-size: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+
+    .durations span {
+      display: grid;
+      place-items: center;
+      min-height: 2.75rem;
+      padding: 0.25rem;
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      color: var(--secondary);
+      font-size: 0.875rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .durations input:checked + span {
+      border-color: var(--red);
+      background: var(--red);
+      color: var(--card);
+    }
+
+    .durations input:focus-visible + span {
+      outline: 2px solid var(--red);
+      outline-offset: 2px;
+    }
+
+    .durations:disabled span {
+      cursor: default;
+    }
+
+    .durations:disabled input:not(:checked) + span {
+      background: var(--paper);
+      font-weight: 400;
     }
 
     .dial {
@@ -247,10 +291,25 @@
       <div class="hero">
         <header class="intro">
           <h1>一次只做<wbr>一件事</h1>
-          <p>专注 25 分钟，休息 5 分钟，到点提醒你起来走一走</p>
+          <p>专注 <span id="focus-minutes">25</span> 分钟，休息 5 分钟，到点提醒你起来走一走</p>
         </header>
 
         <section class="timer-card" id="timer" aria-label="番茄钟">
+          <fieldset class="durations" id="focus-duration">
+            <legend class="visually-hidden">专注时长</legend>
+            <label>
+              <input class="visually-hidden" type="radio" name="focus-duration" value="15">
+              <span>15 分钟</span>
+            </label>
+            <label>
+              <input class="visually-hidden" type="radio" name="focus-duration" value="25" checked>
+              <span>25 分钟</span>
+            </label>
+            <label>
+              <input class="visually-hidden" type="radio" name="focus-duration" value="45">
+              <span>45 分钟</span>
+            </label>
+          </fieldset>
           <div class="dial">
             <div class="dial-inner">
               <p class="phase" id="phase">专注</p>
@@ -269,7 +328,7 @@
       <ul class="features" role="list" aria-label="番茄钟功能">
         <li>
           <h2>自动切换</h2>
-          <p>专注 25 分钟后休息 5 分钟，休息结束自动开始下一轮。</p>
+          <p>每轮专注后休息 5 分钟，休息结束自动开始下一轮。</p>
         </li>
         <li>
           <h2>到点提醒</h2>
@@ -288,8 +347,12 @@
   </div>
 
   <script>
+    const durationKey = 'ailib-pomodoro-focus-minutes';
+    const durationPicker = document.querySelector('#focus-duration');
+    const focusMinutesText = document.querySelector('#focus-minutes');
+    const preferredDuration = restoreDuration();
     const phases = {
-      focus: { name: '专注', duration: 25 * 60_000 },
+      focus: { name: '专注', duration: Number(preferredDuration.value) * 60_000 },
       break: { name: '休息', duration: 5 * 60_000 }
     };
     const pageTitle = document.title;
@@ -310,6 +373,17 @@
     let titleNotice = '';
     let idle = true;
     let audioContext;
+
+    function restoreDuration() {
+      let saved;
+      try {
+        saved = localStorage.getItem(durationKey);
+      } catch {
+        // Fall back to the default choice when local storage is unavailable.
+      }
+      return Array.from(durationPicker.elements).find(option => option.value === saved)
+        ?? durationPicker.querySelector('[checked]');
+    }
 
     function dayKey(date = new Date()) {
       return storagePrefix + [date.getFullYear(), date.getMonth() + 1, date.getDate()].join('-');
@@ -387,6 +461,7 @@
       updateText(phaseText, current.name);
       updateText(timeText, time);
       updateText(toggle, running ? '暂停' : '开始');
+      durationPicker.disabled = !idle;
       dial.style.setProperty('--progress', (1 - remaining / current.duration) * 100 + '%');
 
       const state = running ? current.name : '已暂停';
@@ -441,9 +516,23 @@
       remaining = phases.focus.duration;
       idle = true;
       titleNotice = '';
-      status.textContent = '计时已重置为二十五分钟。';
+      status.textContent = '计时已重置为 ' + phases.focus.duration / 60_000 + ' 分钟。';
       render();
     }
+
+    durationPicker.addEventListener('change', event => {
+      const minutes = event.target.value;
+      phases.focus.duration = Number(minutes) * 60_000;
+      remaining = phases.focus.duration;
+      updateText(focusMinutesText, minutes);
+      status.textContent = '专注时长已设为 ' + minutes + ' 分钟。';
+      try {
+        localStorage.setItem(durationKey, minutes);
+      } catch {
+        // The choice still applies to the current visit.
+      }
+      render();
+    });
 
     toggle.addEventListener('click', () => {
       if (deadline === null) {
@@ -474,6 +563,8 @@
 
     // Refresh the date even when the timer is idle.
     window.setInterval(showCount, 1000);
+    preferredDuration.checked = true;
+    updateText(focusMinutesText, preferredDuration.value);
     render();
   </script>
 </body>
