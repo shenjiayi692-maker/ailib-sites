@@ -54,7 +54,7 @@
     }
 
     .intro p {
-      margin-block: 0.9rem 1.5rem;
+      margin-top: 0.9rem;
       color: var(--secondary);
       font-size: clamp(1rem, 2vw, 1.125rem);
       text-wrap: balance;
@@ -77,11 +77,6 @@
       border-color: var(--red);
       background: var(--red);
       color: var(--card);
-    }
-
-    #start-focus {
-      min-height: 3.25rem;
-      padding-inline: 1.6rem;
     }
 
     :is(button, a):focus-visible {
@@ -253,7 +248,6 @@
         <header class="intro">
           <h1>一次只做<wbr>一件事</h1>
           <p>专注 25 分钟，休息 5 分钟，到点提醒你起来走一走</p>
-          <button class="primary" id="start-focus" type="button" aria-controls="timer">开始专注</button>
         </header>
 
         <section class="timer-card" id="timer" aria-label="番茄钟">
@@ -302,7 +296,6 @@
     const storagePrefix = 'ailib-pomodoro:';
     const counts = new Map();
 
-    const timer = document.querySelector('#timer');
     const dial = document.querySelector('.dial');
     const phaseText = document.querySelector('#phase');
     const timeText = document.querySelector('#time');
@@ -465,13 +458,6 @@
     });
 
     document.querySelector('#reset').addEventListener('click', resetTimer);
-    document.querySelector('#start-focus').addEventListener('click', () => {
-      syncTimer();
-      if (phase === 'break') resetTimer();
-      if (deadline === null) startTimer();
-      timer.scrollIntoView({ block: 'nearest' });
-      toggle.focus({ preventScroll: true });
-    });
 
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) syncTimer();
